@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV d'Alexandre YASIN, étudiant en BTS SIO option SISR.">
+  <title>CV - Alexandre YASIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Portfolio</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="e5.html">E5</a></li>
+          <li><a href="tableau.html">Tableau de synthèse</a></li>
+          <li><a href="veille.html">Veille Tech</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="cv.html" aria-current="page">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Mon CV</h1>
+        <p class="page-sub">Étudiant en BTS SIO option SISR</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="hero-actions cv-actions">
+          <a class="btn btn-primary" href="CV_Alexandre_YASIN.pdf" download="CV_Alexandre_YASIN.pdf">Télécharger mon CV (PDF)</a>
+          <a class="btn" href="CV_Alexandre_YASIN.pdf" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+        </div>
+        <object class="cv-viewer" data="CV_Alexandre_YASIN.pdf#view=FitH" type="application/pdf" aria-label="CV d'Alexandre YASIN">
+          <p>Votre navigateur n'affiche pas les PDF. Utilisez le bouton « Télécharger mon CV » ci-dessus.</p>
+        </object>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Contact</strong> :
+        <a href="mailto:alexandreyasin06@gmail.com">alexandreyasin06@gmail.com</a>
+        |
+        <a href="tel:+33761663412">+33 7 61 66 34 12</a>
+      </p>
+      <p>&copy; 2026 Alexandre YASIN</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('menu');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

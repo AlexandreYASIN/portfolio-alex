@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formation et expériences professionnelles d'Alexandre YASIN.">
+  <title>Parcours - Alexandre YASIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Portfolio</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="e5.html">E5</a></li>
+          <li><a href="tableau.html">Tableau de synthèse</a></li>
+          <li><a href="veille.html">Veille Tech</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="parcours.html" aria-current="page">Parcours</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Parcours</h1>
+        <p class="page-sub">Ma formation et mes expériences professionnelles.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Formation</h2>
+        <ol class="timeline">
+          <li>
+            <h3>BTS Services Informatiques aux Organisations (SIO), option SISR</h3>
+            <p class="meta">Lycée Charles de Foucauld, Paris 18e</p>
+          </li>
+          <li>
+            <h3>Baccalauréat général</h3>
+            <p class="meta">Lycée Saint Joseph LaSalle, Pantin</p>
+            <p>Spécialités Mathématiques et LLCE.</p>
+          </li>
+        </ol>
+
+        <h2 class="gap">Expérience professionnelle</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Stagiaire, Technicien Systèmes et Réseaux</h3>
+            <ul class="list">
+              <li>Déploiement d'infrastructure d'entreprise : mise en place d'un domaine Active Directory (Windows Server 2022) avec services réseau (DNS, DHCP).</li>
+              <li>Administration et sécurité web : diagnostic, résolution d'erreurs critiques (HTTP 500) et sécurisation d'une application d'inventaire sur stack LAMP (Debian 12, Apache2).</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Stagiaire, Production en sérigraphie</h3>
+            <ul class="list">
+              <li>Collaboration avec les équipes de design pour la préparation des surfaces et la création des mises en page.</li>
+              <li>Utilisation et maintenance des équipements de sérigraphie pour des applications textiles et multi-surfaces.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Stagiaire, Administration de club sportif</h3>
+            <ul class="list">
+              <li>Gestion des données administratives et financières à l'aide d'Excel.</li>
+              <li>Assistance dans la préparation des rapports financiers et l'organisation d'événements.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h2 class="gap">Centres d'intérêt</h2>
+        <ul class="chips">
+          <li>Informatique</li>
+          <li>Conception de jeux vidéo</li>
+          <li>Projet</li>
+          <li>Montage vidéo</li>
+        </ul>
+
+        <h2 class="gap">Poursuite d'études</h2>
+        <p>Après le BTS SIO SISR : licence 3 (L3) en informatique en alternance, pour renforcer mes compétences et évoluer vers les métiers des réseaux et de la cybersécurité.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Contact</strong> :
+        <a href="mailto:alexandreyasin06@gmail.com">alexandreyasin06@gmail.com</a>
+        |
+        <a href="tel:+33761663412">+33 7 61 66 34 12</a>
+      </p>
+      <p>&copy; 2026 Alexandre YASIN</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('menu');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

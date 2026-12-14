@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compétences en systèmes, réseaux et programmation d'Alexandre YASIN.">
+  <title>Compétences - Alexandre YASIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Portfolio</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="e5.html">E5</a></li>
+          <li><a href="tableau.html">Tableau de synthèse</a></li>
+          <li><a href="veille.html">Veille Tech</a></li>
+          <li><a href="competences.html" aria-current="page">Compétences</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Compétences</h1>
+        <p class="page-sub">Ce que je sais faire, en systèmes, en réseaux et en programmation.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="block">
+            <h2>Systèmes</h2>
+            <ul class="list">
+              <li>Windows 10, 11 Pro et Server 2022 : DHCP, DNS, Active Directory, configuration et optimisation</li>
+              <li>Linux Ubuntu ou Debian, client et serveur</li>
+              <li>Virtualisation avec VMware ou VirtualBox</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h2>Réseaux</h2>
+            <ul class="list">
+              <li>Protocoles TCP/IP, DHCP, ARP</li>
+              <li>Mise en pratique sur Packet Tracer : conception d'infrastructures avec ou sans VLAN, composées de commutateurs et de routeurs, en appréhendant les différentes notions et problématiques posées</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h2>Programmation</h2>
+            <ul class="chips">
+              <li>Batchfile</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>HTML/CSS</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h2>Qualités</h2>
+            <ul class="chips">
+              <li>Esprit d'équipe</li>
+              <li>Autonomie</li>
+              <li>Organisation</li>
+              <li>Adaptable</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h2>Langues</h2>
+            <ul class="list">
+              <li>Français</li>
+              <li>Anglais (C1)</li>
+              <li>Chinois (B1)</li>
+              <li>Espagnol (A2)</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h2>Certifications</h2>
+            <ul class="list">
+              <li>Cambridge (B2)</li>
+              <li>Projet Voltaire</li>
+              <li>Permis B</li>
+              <li>Certificat PIX</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Contact</strong> :
+        <a href="mailto:alexandreyasin06@gmail.com">alexandreyasin06@gmail.com</a>
+        |
+        <a href="tel:+33761663412">+33 7 61 66 34 12</a>
+      </p>
+      <p>&copy; 2026 Alexandre YASIN</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('menu');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
