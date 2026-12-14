@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Veille technologique d'Alexandre YASIN sur le ransomware : fonctionnement, évolutions en 2026, protection et réaction.">
+  <title>Veille technologique - Alexandre YASIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Portfolio</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="e5.html">E5</a></li>
+          <li><a href="tableau.html">Tableau de synthèse</a></li>
+          <li><a href="veille.html" aria-current="page">Veille Tech</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Veille technologique</h1>
+        <p class="page-sub">Le ransomware : une menace qui continue de s'adapter</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <p>Un ransomware (ou rançongiciel) est un logiciel malveillant qui bloque l'accès aux données d'une organisation, le plus souvent en les chiffrant, puis réclame de l'argent pour les rendre. J'ai choisi ce sujet parce qu'il touche directement mon futur métier : un technicien systèmes et réseaux est en première ligne, aussi bien pour empêcher l'attaque que pour remettre les services en marche après. Informations vérifiées le 14 décembre 2026.</p>
+        <div class="callout">
+          <p><strong>Problématique</strong></p>
+          <p>En 2026, pourquoi le ransomware reste-t-il l'une des menaces les plus sérieuses pour les organisations, et que peut faire un technicien SISR pour s'en protéger et réagir ?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Les chiffres à retenir</h2>
+        <ul class="stats">
+          <li><span class="stat-n">2&nbsp;830</span><span>victimes affichées sur les sites de fuite au 3e trimestre 2026, un record (Check Point)</span></li>
+          <li><span class="stat-n">+33&nbsp;%</span><span>de victimes au 2e trimestre 2026 par rapport à un an plus tôt (Check Point)</span></li>
+          <li><span class="stat-n">28&nbsp;%</span><span>des victimes ont payé en 2025, le taux le plus bas mesuré (Chainalysis)</span></li>
+          <li><span class="stat-n">128</span><span>attaques par rançongiciel recensées par l'ANSSI en France en 2025, en légère baisse</span></li>
+        </ul>
+        <p class="note">Les chiffres des trimestres viennent des sites où les pirates affichent leurs victimes. Le nombre réel d'attaques est sans doute plus élevé. Celui de l'ANSSI ne compte que les incidents portés à sa connaissance.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Comment se déroule une attaque</h2>
+        <ol class="steps">
+          <li><strong>Entrée dans le réseau.</strong> Un mot de passe volé, un mail piégé ou une faille non corrigée sur un équipement exposé à Internet (VPN, pare-feu) suffit à l'attaquant.</li>
+          <li><strong>Progression et prise de contrôle.</strong> Il explore le réseau et cherche à obtenir un compte administrateur, souvent en visant Active Directory.</li>
+          <li><strong>Vol des données.</strong> Les fichiers sensibles sont copiés avant tout chiffrement.</li>
+          <li><strong>Neutralisation des défenses.</strong> Les sauvegardes accessibles depuis le réseau sont des cibles : un rançongiciel peut aussi les atteindre.</li>
+          <li><strong>Chiffrement et demande de rançon.</strong> Les serveurs sont chiffrés, y compris les hyperviseurs, ce qui arrête d'un coup plusieurs machines virtuelles.</li>
+          <li><strong>Pression supplémentaire.</strong> L'attaquant menace de publier ou de revendre les données volées : c'est la double extorsion.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container narrow">
+        <h2>Ce qui évolue en 2026</h2>
+        <ul class="list spaced">
+          <li><strong>Les groupes se concentrent.</strong> Au 1er trimestre, les dix groupes les plus actifs représentent 71&nbsp;% des victimes. Qilin domine depuis fin 2025, tandis que The Gentlemen progresse très vite : de 40 à 166 victimes entre le 4e trimestre 2025 et le 1er trimestre 2026. Selon NordLayer, il dépasse même Qilin au 3e trimestre.</li>
+          <li><strong>Le vol de données passe au premier plan.</strong> L'ANSSI observe un vol de données systématique, parfois sans aucun chiffrement. Elle rappelle aussi que beaucoup de revendications sont du bluff ou du recyclage de données déjà publiques.</li>
+          <li><strong>Les données volées se revendent.</strong> Avec Leak Bazaar, lancé en mars 2026, même une victime qui refuse de payer voit ses données exploitées.</li>
+          <li><strong>Les hyperviseurs sont visés.</strong> Le groupe Akira attaque Windows, Linux et ESXi, ce qui permet de bloquer beaucoup de machines virtuelles en une seule opération.</li>
+          <li><strong>Moins de victimes paient, mais il y a plus d'attaques.</strong> Moins d'un incident sur quatre se termine par un paiement selon Coveware, et le nombre de victimes reste très élevé.</li>
+          <li><strong>L'intelligence artificielle aide les attaquants.</strong> L'ANSSI estime que l'IA générative peut augmenter la sophistication des attaques, et certains outils de groupes criminels auraient été créés avec son aide.</li>
+          <li><strong>En France.</strong> Les PME, TPE et ETI sont les plus touchées par les rançongiciels. Les collectivités représentent 11&nbsp;% des victimes en 2025, contre 17&nbsp;% en 2024. La directive NIS2 devient le cadre de référence pour renforcer la sécurité des organisations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Se protéger</h2>
+        <div class="grid-2">
+          <article class="block"><h3>Des sauvegardes testées</h3><p>Plusieurs copies, dont une déconnectée du réseau, car une sauvegarde accessible peut être chiffrée avec le reste. Et un test de restauration régulier : une sauvegarde jamais restaurée n'est qu'une hypothèse.</p></article>
+          <article class="block"><h3>Des mises à jour rapides</h3><p>Surtout sur les équipements exposés à Internet, qui sont une porte d'entrée fréquente pour les groupes les plus actifs.</p></article>
+          <article class="block"><h3>Des comptes bien protégés</h3><p>Authentification à deux facteurs, droits limités au strict nécessaire et comptes administrateurs séparés des comptes de tous les jours, avec une attention particulière sur Active Directory.</p></article>
+          <article class="block"><h3>Un réseau segmenté</h3><p>Des VLAN et des règles de filtrage (ACL) pour qu'un poste compromis ne puisse pas atteindre tout le reste du réseau.</p></article>
+          <article class="block"><h3>Des utilisateurs sensibilisés</h3><p>Reconnaître un mail piégé et savoir à qui signaler un comportement suspect réduit les chances de la première étape.</p></article>
+          <article class="block"><h3>Un plan de reprise</h3><p>Savoir à l'avance qui prévenir, dans quel ordre remettre les services et comment continuer à travailler : c'est le rôle du PCA et du PRA.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container narrow">
+        <h2>Que faire si l'attaque arrive</h2>
+        <ol class="steps">
+          <li><strong>Isoler.</strong> Débrancher la machine du réseau, mais ne pas l'éteindre pour garder des traces, et déconnecter les supports de sauvegarde.</li>
+          <li><strong>Alerter.</strong> Prévenir le responsable informatique et la direction, et se faire aider (Cybermalveillance.gouv.fr propose des prestataires).</li>
+          <li><strong>Ne pas payer.</strong> L'ANSSI le déconseille : rien ne garantit la récupération des données et la rançon finance les criminels.</li>
+          <li><strong>Déposer plainte</strong> auprès de la police ou de la gendarmerie, avec les preuves.</li>
+          <li><strong>Trouver l'origine</strong> de l'intrusion et la corriger avant de remettre les systèmes en service.</li>
+          <li><strong>Restaurer</strong> à partir de sauvegardes saines, en vérifiant qu'elles ne sont pas infectées. Pour certaines familles de rançongiciels, le site No More Ransom propose aussi des outils de déchiffrement gratuits.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Le lien avec ma formation</h2>
+        <ul class="list spaced">
+          <li><strong>Sauvegardes :</strong> j'ai installé Proxmox Backup Server avec une politique de rétention et un test de restauration, ce qui correspond aux deux points qui comptent le plus face à un rançongiciel.</li>
+          <li><strong>Segmentation :</strong> mon TP sur les VLAN et les ACL montre comment isoler deux services tout en gardant l'accès aux ressources communes.</li>
+          <li><strong>Annuaire :</strong> j'ai mis en place un domaine Active Directory, la cible privilégiée d'un attaquant pour étendre son accès.</li>
+          <li><strong>Inventaire :</strong> avec GLPI, j'ai réalisé un inventaire automatique du parc, car on ne protège bien que ce que l'on connaît.</li>
+        </ul>
+        <h3>Mon analyse</h3>
+        <p>Ce qui me marque, c'est que la menace évolue plus vite que les chiffres ne le laissent croire : même si moins de victimes paient, le vol de données donne aux attaquants un moyen de pression qui ne dépend plus du chiffrement. Aucune mesure ne suffit seule. Ce sont les sauvegardes testées, les comptes protégés et un réseau cloisonné, ensemble, qui limitent les dégâts. La suite logique pour moi serait de simuler une attaque sur une maquette et de chronométrer la restauration.</p>
+
+        <h3>Ma démarche de veille</h3>
+        <p>J'ai croisé des sources officielles (ANSSI, Cybermalveillance.gouv.fr), des rapports trimestriels d'éditeurs de sécurité (Check Point, Group-IB, Sophos) et la presse spécialisée. Quand deux sources donnaient des chiffres différents, je citais l'éditeur du rapport et je précisais qu'il s'agit des victimes affichées publiquement.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Journal de veille</h2>
+        <p class="note">Dernière vérification : 14 décembre 2026.</p>
+        <div class="table-wrap">
+          <table class="log">
+            <thead><tr><th scope="col">Date</th><th scope="col">Information</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><td class="per">24 nov. 2026</td><td>Rapport Check Point du 3e trimestre : 2&nbsp;830 victimes affichées sur les sites de fuite, un record. Le taux de victimes qui paient est au plus bas (28&nbsp;% en 2025 selon Chainalysis).</td><td><a href="https://helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report" target="_blank" rel="noopener">Help Net Security</a></td></tr>
+              <tr><td class="per">16 juil. 2026</td><td>ReliaQuest : sur la période étudiée, The Gentlemen est le groupe le plus actif, devant Qilin.</td><td><a href="https://www.infosecurity-magazine.com/news/the-gentlemen-most-prolific/" target="_blank" rel="noopener">Infosecurity Magazine</a></td></tr>
+              <tr><td class="per">Juin 2026</td><td>Sophos : The Gentlemen dépasse Qilin sur un mois pour la première fois (115 victimes contre 78).</td><td><a href="https://www.infosecurity-magazine.com/news/qilin-dominates-ransomware-market/" target="_blank" rel="noopener">Infosecurity Magazine</a></td></tr>
+              <tr><td class="per">T2 2026</td><td>Check Point : 2&nbsp;139 victimes, un volume stable par rapport au trimestre précédent mais en hausse de 33&nbsp;% sur un an.</td><td><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q2-2026/" target="_blank" rel="noopener">Check Point Research</a></td></tr>
+              <tr><td class="per">T1 2026</td><td>Check Point : 2&nbsp;122 victimes, Qilin en tête avec 338. Le logiciel LockBit 5.0 fait son retour.</td><td><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" target="_blank" rel="noopener">Check Point Research</a></td></tr>
+              <tr><td class="per">Mars 2026</td><td>Le groupe SnowTeam ouvre Leak Bazaar, une place de marché qui revend les données volées, même quand la victime refuse de payer.</td><td><a href="https://www.group-ib.com/blog/ransomware-2026-rules/" target="_blank" rel="noopener">Group-IB</a></td></tr>
+              <tr><td class="per">11 mars 2026</td><td>L'ANSSI publie son panorama 2025 : 128 attaques par rançongiciel recensées, en légère baisse, et un vol de données devenu systématique.</td><td><a href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">ANSSI</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Sources</h2>
+        <ol class="sources">
+          <li><a href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">ANSSI, Panorama de la cybermenace 2025 (11 mars 2026)</a></li>
+          <li><a href="https://www.banquedesterritoires.fr/panorama-cyber-derriere-les-attaques-lombre-de-la-russie-et-de-la-chine" target="_blank" rel="noopener">Banque des Territoires, synthèse du panorama de l'ANSSI</a></li>
+          <li><a href="https://www.lemondeinformatique.fr/actualites/lire-un-niveau-de-menaces-toujours-tres-eleve-en-2025-selon-l-anssi-99602.html" target="_blank" rel="noopener">Le Monde Informatique, niveau de menace en 2025 selon l'ANSSI</a></li>
+          <li><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" target="_blank" rel="noopener">Check Point Research, State of Ransomware T1 2026</a></li>
+          <li><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q2-2026/" target="_blank" rel="noopener">Check Point Research, State of Ransomware T2 2026</a></li>
+          <li><a href="https://helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report" target="_blank" rel="noopener">Help Net Security, rapport Check Point du 3e trimestre 2026 (24 novembre 2026)</a></li>
+          <li><a href="https://nordlayer.com/blog/ransomware-groups-research-2026/" target="_blank" rel="noopener">NordLayer, recherche 2026 sur les groupes de ransomware</a></li>
+          <li><a href="https://www.group-ib.com/blog/ransomware-2026-rules/" target="_blank" rel="noopener">Group-IB, le ransomware en 2026</a></li>
+          <li><a href="https://www.infosecurity-magazine.com/news/the-gentlemen-most-prolific/" target="_blank" rel="noopener">Infosecurity Magazine, The Gentlemen devant Qilin (ReliaQuest)</a></li>
+          <li><a href="https://www.infosecurity-magazine.com/news/qilin-dominates-ransomware-market/" target="_blank" rel="noopener">Infosecurity Magazine, Qilin et le marché du ransomware (Sophos)</a></li>
+          <li><a href="https://cyber.gouv.fr/sites/default/files/document/rancongiciel_infographie_anssi.pdf" target="_blank" rel="noopener">ANSSI, infographie « Qu'est-ce qu'un rançongiciel »</a></li>
+          <li><a href="https://cyber.gouv.fr/sites/default/files/2020/09/anssi-guide-attaques_par_rancongiciels_tous_concernes-v1.0.pdf" target="_blank" rel="noopener">ANSSI, guide « Attaques par rançongiciels, tous concernés »</a></li>
+          <li><a href="https://www.cybermalveillance.gouv.fr/medias/2025/06/210630_Memo_Rancongiciels_SCREEN.pdf" target="_blank" rel="noopener">Cybermalveillance.gouv.fr, mémo sur les rançongiciels</a></li>
+          <li><a href="https://www.nomoreransom.org/fr/index.html" target="_blank" rel="noopener">No More Ransom, outils de déchiffrement gratuits</a></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Contact</strong> :
+        <a href="mailto:alexandreyasin06@gmail.com">alexandreyasin06@gmail.com</a>
+        |
+        <a href="tel:+33761663412">+33 7 61 66 34 12</a>
+      </p>
+      <p>&copy; 2026 Alexandre YASIN</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('menu');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

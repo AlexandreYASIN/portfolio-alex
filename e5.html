@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Épreuve E5 d'Alexandre YASIN : stage, TP Spanning Tree, TP DHCP routeur VLAN et devis d'un PC.">
+  <title>Épreuve E5 - Alexandre YASIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Portfolio</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="e5.html" aria-current="page">E5</a></li>
+          <li><a href="tableau.html">Tableau de synthèse</a></li>
+          <li><a href="veille.html">Veille Tech</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Épreuve E5</h1>
+        <p class="page-sub">Support et mise à disposition de services informatiques</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <p>L'E5 est l'épreuve orale du BTS SIO qui porte sur le bloc « support et mise à disposition de services informatiques ». Devant le jury, je présente des réalisations professionnelles et je justifie mes choix techniques. Le <a href="tableau.html">tableau de synthèse</a> les relie aux compétences du référentiel.</p>
+        <p class="jump">Aller directement à :
+          <a href="#stage">le stage</a>,
+          <a href="#stp">Spanning Tree</a>,
+          <a href="#vlan">DHCP et VLAN</a>,
+          <a href="#devis">le devis PC</a>.
+        </p>
+      </div>
+    </section>
+
+    <article class="work" id="stage">
+      <div class="container">
+        <h2>Stage de technicien systèmes et réseaux</h2>
+        <p class="meta">Stage de première année · mai à juin 2026</p>
+        <div class="work-body">
+          <div>
+            <p>Pendant ce stage, j'ai travaillé sur deux sujets : construire une infrastructure Windows et remettre en état puis sécuriser une application web.</p>
+            <ul class="list">
+              <li>J'ai mis en place un domaine Active Directory sous Windows Server 2022, avec les services réseau DNS et DHCP.</li>
+              <li>J'ai diagnostiqué et résolu des erreurs critiques (HTTP 500) sur une application d'inventaire.</li>
+              <li>J'ai ensuite sécurisé cette application sur une pile LAMP (Debian 12, Apache2).</li>
+            </ul>
+          </div>
+          <aside class="work-side">
+            <h3>Documents</h3>
+            <p class="meta">Détail dans le tableau de synthèse.</p>
+            <h3>Outils</h3>
+            <ul class="chips">
+              <li>Windows Server 2022</li>
+              <li>Active Directory</li>
+              <li>DNS</li>
+              <li>DHCP</li>
+              <li>Debian 12</li>
+              <li>Apache2</li>
+              <li>LAMP</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="stp">
+      <div class="container">
+        <h2>TP Spanning Tree : arbre de recouvrement et reconvergence</h2>
+        <p class="meta">TP sous Packet Tracer · maquette de six commutateurs · 19 pages</p>
+        <div class="work-body">
+          <div>
+            <p>L'entreprise fictive SPANDERO relie ses locaux techniques par des liens redondants. Ces liens créent des boucles de niveau 2, que le protocole Spanning Tree neutralise en bloquant certains ports. Le TP consiste à observer ce mécanisme, puis à le faire réagir.</p>
+            <ul class="list">
+              <li>J'ai lu le résultat de <code>show spanning-tree</code> sur chacun des six commutateurs : SW1 est pont racine parce que son adresse MAC est la plus petite, et 5 ports sont bloqués pour casser les boucles.</li>
+              <li>Coupure du lien SW1 – SW4 : l'arbre est recalculé et le chemin entre PC1 et le serveur passe par SW3.</li>
+              <li>Deux liens passés en Gigabit : le coût tombe à 8 contre 19 pour le lien direct, et STP choisit le chemin le moins coûteux, pas le plus court.</li>
+              <li>Priorité 8192 sur SW2, qui devient pont racine ; puis panne simulée de SW2 : 5 pings perdus pendant le recalcul, SW1 reprend le rôle de racine.</li>
+              <li>Mise en application : j'ai déterminé à la main l'arbre d'une autre configuration (SW5 racine, 5 ports bloqués), puis vérifié le résultat sous Packet Tracer.</li>
+            </ul>
+          <p class="retenu"><strong>Ce que j'en retiens :</strong> le pont racine dépend du Bridge ID (priorité puis MAC). En entreprise, on fixe donc la priorité du commutateur central. Avec STP classique, la reconvergence prend 30 à 50 secondes.</p>
+          </div>
+          <aside class="work-side">
+            <h3>Documents</h3>
+            <a class="btn" href="TP_Spanning_Tree_Alexandre.pdf" target="_blank" rel="noopener">Ouvrir le compte rendu (PDF)</a>
+            <h3>Outils</h3>
+            <ul class="chips">
+              <li>Packet Tracer</li>
+              <li>STP / PVST</li>
+              <li>Commutateurs Cisco</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="vlan">
+      <div class="container">
+        <h2>TP DHCP, routeur et VLAN</h2>
+        <p class="meta">TP sous Packet Tracer · quatre schémas progressifs · 17 pages</p>
+        <div class="work-body">
+          <div>
+            <p>Fil conducteur du TP : faire arriver la configuration DHCP jusqu'aux postes, de plus en plus loin du serveur.</p>
+            <ul class="list">
+              <li><strong>Schéma 1.</strong> Switch, quatre PC et un serveur DHCP dans le même VLAN : les postes reçoivent une adresse de la plage 172.18.0.5 à 172.18.0.15.</li>
+              <li><strong>Schéma 2.</strong> Avec un routeur au milieu, le broadcast DHCP est bloqué. Je le résous avec <code>ip helper-address 172.18.0.1</code> et une passerelle sur le serveur.</li>
+              <li><strong>Schéma 3.</strong> Un VLAN INFO sans routage : les postes restent en adresse APIPA, car le broadcast ne sort pas du VLAN.</li>
+              <li><strong>Schéma 4.</strong> Routage inter-VLAN sur un seul lien (trunk 802.1Q) avec une sous-interface par VLAN, une étendue DHCP par service (INFO, VENTE) et une ACL qui interdit les échanges entre les deux, tout en gardant l'accès au serveur.</li>
+            </ul>
+          <p class="retenu"><strong>Ce que j'en retiens :</strong> un VLAN est un domaine de diffusion étanche. Pour le DHCP, il faut donc un relais, et pour la sécurité, des règles de filtrage entre les services.</p>
+          </div>
+          <aside class="work-side">
+            <h3>Documents</h3>
+            <a class="btn" href="TP_DHCP_Routeur_VLAN_Alexandre.pdf" target="_blank" rel="noopener">Ouvrir le compte rendu (PDF)</a>
+            <h3>Outils</h3>
+            <ul class="chips">
+              <li>Packet Tracer</li>
+              <li>DHCP</li>
+              <li>VLAN / 802.1Q</li>
+              <li>ACL</li>
+              <li>Routage inter-VLAN</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="devis">
+      <div class="container">
+        <h2>Choix de composants et devis d'un PC</h2>
+        <p class="meta">TP de première année · PrestaSIO pour CDF-Formation</p>
+        <div class="work-body">
+          <div>
+            <p>Dans ce TP, je tiens le rôle de technicien de l'entreprise fictive PrestaSIO. J'ai composé une configuration orientée usage professionnel multitâche et virtualisation, vérifié la compatibilité des pièces, justifié chaque choix, puis chiffré le devis pour le client CDF-Formation.</p>
+            <ul class="list">
+              <li>Huit composants : processeur Intel Core Ultra 5 235, carte mère Gigabyte B860 DS3H, 32 Go de DDR5 en double canal, SSD NVMe de 2 To, alimentation de 650 W, boîtier ATX, carte réseau Gigabit.</li>
+              <li>Pour les sauvegardes, un disque Toshiba S300 de 2 To monté dans un boîtier externe USB 3.0.</li>
+              <li>Chaque pièce a sa fiche de justification, avec le lien du vendeur et celui du constructeur.</li>
+              <li>Le devis totalise 855,64 € HT, soit 1&nbsp;069,55 € TTC avec une TVA à 20 %.</li>
+            </ul>
+          <p class="retenu"><strong>Ce que j'en retiens :</strong> un bon choix de matériel tient à la compatibilité entre les pièces, au besoin réel du client et au prix, et pas seulement aux performances.</p>
+          </div>
+          <aside class="work-side">
+            <h3>Documents</h3>
+            <a class="btn" href="Devis_PC_PrestaSIO.pdf" target="_blank" rel="noopener">Ouvrir le devis (PDF)</a>
+            <a class="btn" href="Justification_composants_PC.pdf" target="_blank" rel="noopener">Ouvrir les fiches de justification (PDF)</a>
+            <h3>Outils</h3>
+            <ul class="chips">
+              <li>Matériel</li>
+              <li>Devis</li>
+              <li>Compatibilité</li>
+              <li>Composants PC</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Contact</strong> :
+        <a href="mailto:alexandreyasin06@gmail.com">alexandreyasin06@gmail.com</a>
+        |
+        <a href="tel:+33761663412">+33 7 61 66 34 12</a>
+      </p>
+      <p>&copy; 2026 Alexandre YASIN</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('menu');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
