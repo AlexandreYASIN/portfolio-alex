@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Veille technologique d'Alexandre YASIN sur le ransomware : fonctionnement, évolutions en 2026, protection et réaction.">
+  <meta name="description" content="Veille technologique d'Alexandre YASIN sur les pilotes noyau détournés : anti-cheat, BYOVD, liste de blocage Windows et protections pour un technicien SISR.">
   <title>Veille technologique - Alexandre YASIN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,16 +36,17 @@
     <section class="page-head">
       <div class="container">
         <h1>Veille technologique</h1>
-        <p class="page-sub">Le ransomware : une menace qui continue de s'adapter</p>
+        <p class="page-sub">Pilotes noyau détournés : quand la confiance de Windows est contournée</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container narrow">
-        <p>Un ransomware (ou rançongiciel) est un logiciel malveillant qui bloque l'accès aux données d'une organisation, le plus souvent en les chiffrant, puis réclame de l'argent pour les rendre. J'ai choisi ce sujet parce qu'il touche directement mon futur métier : un technicien systèmes et réseaux est en première ligne, aussi bien pour empêcher l'attaque que pour remettre les services en marche après. Informations vérifiées le 14 décembre 2026.</p>
+        <p>Un pilote (driver) est un programme qui permet à Windows de communiquer avec un matériel ou de se protéger. Il s'exécute dans le noyau (Ring 0), avec plus de droits que l'utilisateur lui-même. C'est pourquoi Windows refuse de charger un pilote qui n'est pas signé. Mais un pilote signé n'est pas forcément sûr : des attaquants, et des développeurs de triche dans les jeux en ligne, détournent des pilotes légitimes ou obtiennent des pilotes malveillants signés pour contourner les protections.</p>
+        <p>J'ai choisi ce sujet parce qu'il part du jeu vidéo, qui me passionne, et qu'il rejoint directement la sécurité des postes dont un technicien SISR est responsable. Il prolonge aussi ma précédente veille sur le ransomware : ces mêmes pilotes servent à désactiver les antivirus avant le chiffrement. Informations vérifiées le 15 décembre 2026.</p>
         <div class="callout">
           <p><strong>Problématique</strong></p>
-          <p>En 2026, pourquoi le ransomware reste-t-il l'une des menaces les plus sérieuses pour les organisations, et que peut faire un technicien SISR pour s'en protéger et réagir ?</p>
+          <p>En 2026, comment des pilotes noyau signés peuvent-ils être détournés pour contourner des protections (anti-cheat, antivirus), et que peut faire un technicien SISR pour s'en protéger ?</p>
         </div>
       </div>
     </section>
@@ -54,69 +55,66 @@
       <div class="container">
         <h2>Les chiffres à retenir</h2>
         <ul class="stats">
-          <li><span class="stat-n">2&nbsp;830</span><span>victimes affichées sur les sites de fuite au 3e trimestre 2026, un record (Check Point)</span></li>
-          <li><span class="stat-n">+33&nbsp;%</span><span>de victimes au 2e trimestre 2026 par rapport à un an plus tôt (Check Point)</span></li>
-          <li><span class="stat-n">28&nbsp;%</span><span>des victimes ont payé en 2025, le taux le plus bas mesuré (Chainalysis)</span></li>
-          <li><span class="stat-n">128</span><span>attaques par rançongiciel recensées par l'ANSSI en France en 2025, en légère baisse</span></li>
+          <li><span class="stat-n">35&nbsp;%</span><span>des joueurs de Riot déjà éligibles à Vanguard « à la demande » sur Windows 11 25H2, annoncé en juin 2026 (Riot, via Tom's Hardware)</span></li>
+          <li><span class="stat-n">59</span><span>processus de sécurité visés par un outil à pilote vulnérable observé en février 2026 (Huntress)</span></li>
+          <li><span class="stat-n">400+</span><span>processus visés, sur 48 produits de sécurité, par l'outil du groupe The Gentlemen, qui exploite au moins huit variantes de pilotes vulnérables (SentinelOne)</span></li>
+          <li><span class="stat-n">1 à 2</span><span>mises à jour par an de la liste de blocage des pilotes de Microsoft, en général avec les versions majeures de Windows (Microsoft)</span></li>
         </ul>
-        <p class="note">Les chiffres des trimestres viennent des sites où les pirates affichent leurs victimes. Le nombre réel d'attaques est sans doute plus élevé. Celui de l'ANSSI ne compte que les incidents portés à sa connaissance.</p>
+        <p class="note">Ces chiffres viennent de rapports d'éditeurs de sécurité et de cas qu'ils ont observés : ils décrivent ce que ces entreprises ont vu, pas l'ensemble des attaques.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container narrow">
-        <h2>Comment se déroule une attaque</h2>
+        <h2>Comment un pilote légitime est détourné (BYOVD)</h2>
+        <p>La technique s'appelle BYOVD, pour « Bring Your Own Vulnerable Driver » : l'attaquant apporte lui-même un pilote légitime mais vulnérable.</p>
         <ol class="steps">
-          <li><strong>Entrée dans le réseau.</strong> Un mot de passe volé, un mail piégé ou une faille non corrigée sur un équipement exposé à Internet (VPN, pare-feu) suffit à l'attaquant.</li>
-          <li><strong>Progression et prise de contrôle.</strong> Il explore le réseau et cherche à obtenir un compte administrateur, souvent en visant Active Directory.</li>
-          <li><strong>Vol des données.</strong> Les fichiers sensibles sont copiés avant tout chiffrement.</li>
-          <li><strong>Neutralisation des défenses.</strong> Les sauvegardes accessibles depuis le réseau sont des cibles : un rançongiciel peut aussi les atteindre.</li>
-          <li><strong>Chiffrement et demande de rançon.</strong> Les serveurs sont chiffrés, y compris les hyperviseurs, ce qui arrête d'un coup plusieurs machines virtuelles.</li>
-          <li><strong>Pression supplémentaire.</strong> L'attaquant menace de publier ou de revendre les données volées : c'est la double extorsion.</li>
+          <li><strong>Des droits administrateur déjà obtenus.</strong> Le détournement n'est pas une porte d'entrée. L'attaquant doit déjà être administrateur de la machine, par exemple avec un mot de passe volé ou un accès VPN compromis.</li>
+          <li><strong>Dépôt d'un pilote légitime mais vulnérable.</strong> Un vrai pilote, signé par son éditeur (utilitaire matériel, antivirus, outil d'investigation, anti-cheat de jeu), est copié sur la machine.</li>
+          <li><strong>Chargement accepté par Windows.</strong> Comme le pilote est signé, la vérification de signature ne l'arrête pas, sauf s'il figure sur la liste de blocage de Microsoft.</li>
+          <li><strong>Abus de la faille.</strong> Le défaut du pilote permet d'agir avec les droits du noyau, au-dessus des protections de Windows.</li>
+          <li><strong>Défenses neutralisées.</strong> Dans les attaques de rançongiciels, les processus des antivirus et des EDR sont arrêtés avant le chiffrement. Côté jeux, Riot explique que des développeurs de triche exploitent des failles ou la vérification des signatures pour s'exécuter au niveau du noyau, ce qui rend inefficace un anti-cheat resté en mode utilisateur.</li>
         </ol>
+        <p>Il existe une voie plus difficile : faire signer un pilote malveillant. En 2022, Mandiant, Sophos et SentinelOne ont signalé à Microsoft des pilotes malveillants signés via des comptes du programme développeur de Microsoft, et Microsoft a révoqué plusieurs de ces comptes. Le BYOVD reste pourtant plus simple pour l'attaquant, car le pilote existe déjà.</p>
       </div>
     </section>
 
     <section class="section section-alt">
+      <div class="container narrow">
+        <h2>Du jeu vidéo au ransomware : le même mécanisme</h2>
+        <ul class="list spaced">
+          <li><strong>Riot protège ses jeux avec un pilote noyau.</strong> Riot justifie son anti-cheat Vanguard par le fait que des cheats fonctionnent déjà au niveau du noyau : pour les détecter, la défense doit y être aussi.</li>
+          <li><strong>Les mêmes pilotes servent aux rançongiciels.</strong> Sophos cite un groupe de ransomware qui a détourné le pilote anti-cheat du jeu Genshin Impact, et un autre, BlackByte, qui a utilisé un pilote vulnérable de réglage de carte graphique.</li>
+          <li><strong>Un pilote de protection peut devenir une faiblesse.</strong> Un pilote noyau a beaucoup de droits : s'il contient une faille, il devient un outil pour l'attaquant. C'est le revers de la protection.</li>
+          <li><strong>« Signé par Microsoft » ne veut pas dire « sûr ».</strong> En décembre 2022, des attaquants liés au rançongiciel Cuba ont utilisé des pilotes malveillants certifiés par Microsoft. Selon Sophos, les attaquants cherchent à utiliser des clés de signature de plus en plus fiables.</li>
+          <li><strong>Vanguard vérifie maintenant les pilotes chargés.</strong> Avec Windows 11 25H2, un rapport d'attestation enregistre dans le TPM chaque pilote chargé depuis le démarrage. Vanguard peut ainsi vérifier au lancement du jeu qu'aucun pilote vulnérable ne s'est glissé pendant qu'il était inactif.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container narrow">
         <h2>Ce qui évolue en 2026</h2>
         <ul class="list spaced">
-          <li><strong>Les groupes se concentrent.</strong> Au 1er trimestre, les dix groupes les plus actifs représentent 71&nbsp;% des victimes. Qilin domine depuis fin 2025, tandis que The Gentlemen progresse très vite : de 40 à 166 victimes entre le 4e trimestre 2025 et le 1er trimestre 2026. Selon NordLayer, il dépasse même Qilin au 3e trimestre.</li>
-          <li><strong>Le vol de données passe au premier plan.</strong> L'ANSSI observe un vol de données systématique, parfois sans aucun chiffrement. Elle rappelle aussi que beaucoup de revendications sont du bluff ou du recyclage de données déjà publiques.</li>
-          <li><strong>Les données volées se revendent.</strong> Avec Leak Bazaar, lancé en mars 2026, même une victime qui refuse de payer voit ses données exploitées.</li>
-          <li><strong>Les hyperviseurs sont visés.</strong> Le groupe Akira attaque Windows, Linux et ESXi, ce qui permet de bloquer beaucoup de machines virtuelles en une seule opération.</li>
-          <li><strong>Moins de victimes paient, mais il y a plus d'attaques.</strong> Moins d'un incident sur quatre se termine par un paiement selon Coveware, et le nombre de victimes reste très élevé.</li>
-          <li><strong>L'intelligence artificielle aide les attaquants.</strong> L'ANSSI estime que l'IA générative peut augmenter la sophistication des attaques, et certains outils de groupes criminels auraient été créés avec son aide.</li>
-          <li><strong>En France.</strong> Les PME, TPE et ETI sont les plus touchées par les rançongiciels. Les collectivités représentent 11&nbsp;% des victimes en 2025, contre 17&nbsp;% en 2024. La directive NIS2 devient le cadre de référence pour renforcer la sécurité des organisations.</li>
+          <li><strong>Le BYOVD reste la méthode dominante.</strong> ESET (mars 2026) confirme que le BYOVD est la technique la plus courante pour désactiver les EDR. D'autres méthodes existent : utilitaires anti-rootkit détournés, techniques sans pilote, ou simples commandes d'administration. ESET note aussi que certains de ces outils semblent avoir été générés avec l'aide de l'IA.</li>
+          <li><strong>Une industrialisation.</strong> Selon SentinelOne, l'arrêt des EDR est devenu un service : les outils sont maintenus, versionnés et partagés entre affiliés, et des groupes concurrents utilisent les mêmes. Le rançongiciel Reynolds a par exemple embarqué en février 2026 un pilote vulnérable capable d'arrêter plus de 30 processus de sécurité. The Gentlemen, un groupe très actif en 2026 que je suivais dans ma précédente veille, a son propre outil.</li>
+          <li><strong>Un cas réel en 2026.</strong> Début février 2026, Huntress a observé un attaquant entré avec des identifiants VPN compromis, puis un outil embarquant un pilote légitime de logiciel d'investigation numérique dont le certificat était révoqué, pour arrêter 59 processus de sécurité. L'attaque a été interrompue avant le déploiement du rançongiciel.</li>
+          <li><strong>Une liste de blocage utile, mais en retard.</strong> Microsoft l'active par défaut sur Windows 11 22H2 et plus récent, et avec HVCI, mais précise qu'elle ne garantit pas de bloquer tous les pilotes vulnérables. Elle est réactive : un pilote n'y entre qu'une fois identifié et signalé. SentinelOne indique qu'une grande partie des pilotes du catalogue public LOLDrivers n'y figure pas.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <h2>Se protéger</h2>
         <div class="grid-2">
-          <article class="block"><h3>Des sauvegardes testées</h3><p>Plusieurs copies, dont une déconnectée du réseau, car une sauvegarde accessible peut être chiffrée avec le reste. Et un test de restauration régulier : une sauvegarde jamais restaurée n'est qu'une hypothèse.</p></article>
-          <article class="block"><h3>Des mises à jour rapides</h3><p>Surtout sur les équipements exposés à Internet, qui sont une porte d'entrée fréquente pour les groupes les plus actifs.</p></article>
-          <article class="block"><h3>Des comptes bien protégés</h3><p>Authentification à deux facteurs, droits limités au strict nécessaire et comptes administrateurs séparés des comptes de tous les jours, avec une attention particulière sur Active Directory.</p></article>
-          <article class="block"><h3>Un réseau segmenté</h3><p>Des VLAN et des règles de filtrage (ACL) pour qu'un poste compromis ne puisse pas atteindre tout le reste du réseau.</p></article>
-          <article class="block"><h3>Des utilisateurs sensibilisés</h3><p>Reconnaître un mail piégé et savoir à qui signaler un comportement suspect réduit les chances de la première étape.</p></article>
-          <article class="block"><h3>Un plan de reprise</h3><p>Savoir à l'avance qui prévenir, dans quel ordre remettre les services et comment continuer à travailler : c'est le rôle du PCA et du PRA.</p></article>
+          <article class="block"><h3>Garder la liste de blocage activée</h3><p>Elle est active par défaut sur Windows 11 22H2 et plus récent. Elle peut bloquer d'anciens pilotes, donc il faut tester avant un déploiement sur un parc, mais la désactiver retire une protection.</p></article>
+          <article class="block"><h3>Activer l'intégrité de la mémoire (HVCI)</h3><p>C'est une fonction d'isolation du noyau, activée par défaut sur la plupart des nouveaux PC Windows 11 selon Microsoft. Elle impose aussi la liste de blocage. Secure Boot et TPM 2.0 complètent la chaîne de confiance.</p></article>
+          <article class="block"><h3>App Control for Business</h3><p>Anciennement WDAC. Il permet d'appliquer la liste de blocage recommandée par Microsoft ou de n'autoriser que les pilotes voulus. Microsoft conseille de le tester d'abord en mode audit.</p></article>
+          <article class="block"><h3>La règle ASR sur les pilotes signés vulnérables</h3><p>Microsoft Defender propose une règle de réduction de la surface d'attaque qui empêche une application d'écrire sur le disque un pilote vulnérable connu. Elle ne bloque pas un pilote déjà présent : c'est la liste de blocage qui s'en charge.</p></article>
+          <article class="block"><h3>Limiter les droits et protéger les accès</h3><p>Le BYOVD demande des droits administrateur. Comptes administrateurs séparés, authentification à deux facteurs sur le VPN et mises à jour des équipements exposés réduisent les chances d'y arriver.</p></article>
+          <article class="block"><h3>Anti-altération et sauvegardes</h3><p>La protection anti-altération des antivirus et EDR peut faire échouer l'arrêt du produit : chez Sophos, elle a empêché le pilote malveillant de le stopper. Et des sauvegardes testées restent la dernière protection.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container narrow">
-        <h2>Que faire si l'attaque arrive</h2>
-        <ol class="steps">
-          <li><strong>Isoler.</strong> Débrancher la machine du réseau, mais ne pas l'éteindre pour garder des traces, et déconnecter les supports de sauvegarde.</li>
-          <li><strong>Alerter.</strong> Prévenir le responsable informatique et la direction, et se faire aider (Cybermalveillance.gouv.fr propose des prestataires).</li>
-          <li><strong>Ne pas payer.</strong> L'ANSSI le déconseille : rien ne garantit la récupération des données et la rançon finance les criminels.</li>
-          <li><strong>Déposer plainte</strong> auprès de la police ou de la gendarmerie, avec les preuves.</li>
-          <li><strong>Trouver l'origine</strong> de l'intrusion et la corriger avant de remettre les systèmes en service.</li>
-          <li><strong>Restaurer</strong> à partir de sauvegardes saines, en vérifiant qu'elles ne sont pas infectées. Pour certaines familles de rançongiciels, le site No More Ransom propose aussi des outils de déchiffrement gratuits.</li>
-        </ol>
       </div>
     </section>
 
@@ -124,34 +122,33 @@
       <div class="container narrow">
         <h2>Le lien avec ma formation</h2>
         <ul class="list spaced">
-          <li><strong>Sauvegardes :</strong> j'ai installé Proxmox Backup Server avec une politique de rétention et un test de restauration, ce qui correspond aux deux points qui comptent le plus face à un rançongiciel.</li>
-          <li><strong>Segmentation :</strong> mon TP sur les VLAN et les ACL montre comment isoler deux services tout en gardant l'accès aux ressources communes.</li>
-          <li><strong>Annuaire :</strong> j'ai mis en place un domaine Active Directory, la cible privilégiée d'un attaquant pour étendre son accès.</li>
-          <li><strong>Inventaire :</strong> avec GLPI, j'ai réalisé un inventaire automatique du parc, car on ne protège bien que ce que l'on connaît.</li>
+          <li><strong>Active Directory :</strong> j'ai mis en place un domaine Active Directory. Les stratégies de groupe du domaine seraient le moyen de déployer ces réglages (HVCI, App Control) sur tous les postes d'un parc.</li>
+          <li><strong>Segmentation :</strong> mon TP sur les VLAN et les ACL montre comment limiter la propagation d'un poste compromis, utile car le BYOVD intervient après une première intrusion.</li>
+          <li><strong>Inventaire :</strong> avec GLPI, j'ai réalisé un inventaire automatique du parc. Savoir quels logiciels et utilitaires constructeurs sont installés aide à repérer ce qui apporte des pilotes.</li>
+          <li><strong>Sauvegardes :</strong> j'ai installé Proxmox Backup Server avec une politique de rétention et un test de restauration. Si les défenses sont désactivées avant un chiffrement, la restauration reste la dernière protection.</li>
         </ul>
         <h3>Mon analyse</h3>
-        <p>Ce qui me marque, c'est que la menace évolue plus vite que les chiffres ne le laissent croire : même si moins de victimes paient, le vol de données donne aux attaquants un moyen de pression qui ne dépend plus du chiffrement. Aucune mesure ne suffit seule. Ce sont les sauvegardes testées, les comptes protégés et un réseau cloisonné, ensemble, qui limitent les dégâts. La suite logique pour moi serait de simuler une attaque sur une maquette et de chronométrer la restauration.</p>
+        <p>Ce qui me marque, c'est que la confiance de Windows repose sur la signature, alors qu'un pilote signé n'est pas forcément sûr. Le même type de pilote sert à protéger (Vanguard) et à attaquer (les outils qui arrêtent les EDR) : les droits sont les mêmes des deux côtés. La liste de blocage est utile mais elle arrive après les faits, donc seule une combinaison de protections (HVCI, App Control, droits limités, anti-altération, sauvegardes) réduit le risque. La suite logique pour moi serait de tester sur une machine virtuelle l'activation de HVCI et de la liste de blocage en mode audit, puis de lire les événements générés pour vérifier concrètement ce que ces protections surveillent.</p>
 
         <h3>Ma démarche de veille</h3>
-        <p>J'ai croisé des sources officielles (ANSSI, Cybermalveillance.gouv.fr), des rapports trimestriels d'éditeurs de sécurité (Check Point, Group-IB, Sophos) et la presse spécialisée. Quand deux sources donnaient des chiffres différents, je citais l'éditeur du rapport et je précisais qu'il s'agit des victimes affichées publiquement.</p>
+        <p>J'ai croisé la documentation de Microsoft, le blog officiel de Riot, des rapports d'éditeurs de sécurité (Sophos, Trend Micro, ESET, Huntress, SentinelOne) et la presse spécialisée (TechCrunch, Tom's Hardware, eSecurityPlanet). Les chiffres sont ceux des éditeurs et décrivent des cas observés. Je ne cite aucun site ni forum de triche : le sujet est traité du point de vue de la défense.</p>
       </div>
     </section>
 
     <section class="section section-alt">
       <div class="container">
         <h2>Journal de veille</h2>
-        <p class="note">Dernière vérification : 14 décembre 2026.</p>
+        <p class="note">Dernière vérification : 15 décembre 2026.</p>
         <div class="table-wrap">
           <table class="log">
             <thead><tr><th scope="col">Date</th><th scope="col">Information</th><th scope="col">Source</th></tr></thead>
             <tbody>
-              <tr><td class="per">24 nov. 2026</td><td>Rapport Check Point du 3e trimestre : 2&nbsp;830 victimes affichées sur les sites de fuite, un record. Le taux de victimes qui paient est au plus bas (28&nbsp;% en 2025 selon Chainalysis).</td><td><a href="https://helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report" target="_blank" rel="noopener">Help Net Security</a></td></tr>
-              <tr><td class="per">16 juil. 2026</td><td>ReliaQuest : sur la période étudiée, The Gentlemen est le groupe le plus actif, devant Qilin.</td><td><a href="https://www.infosecurity-magazine.com/news/the-gentlemen-most-prolific/" target="_blank" rel="noopener">Infosecurity Magazine</a></td></tr>
-              <tr><td class="per">Juin 2026</td><td>Sophos : The Gentlemen dépasse Qilin sur un mois pour la première fois (115 victimes contre 78).</td><td><a href="https://www.infosecurity-magazine.com/news/qilin-dominates-ransomware-market/" target="_blank" rel="noopener">Infosecurity Magazine</a></td></tr>
-              <tr><td class="per">T2 2026</td><td>Check Point : 2&nbsp;139 victimes, un volume stable par rapport au trimestre précédent mais en hausse de 33&nbsp;% sur un an.</td><td><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q2-2026/" target="_blank" rel="noopener">Check Point Research</a></td></tr>
-              <tr><td class="per">T1 2026</td><td>Check Point : 2&nbsp;122 victimes, Qilin en tête avec 338. Le logiciel LockBit 5.0 fait son retour.</td><td><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" target="_blank" rel="noopener">Check Point Research</a></td></tr>
-              <tr><td class="per">Mars 2026</td><td>Le groupe SnowTeam ouvre Leak Bazaar, une place de marché qui revend les données volées, même quand la victime refuse de payer.</td><td><a href="https://www.group-ib.com/blog/ransomware-2026-rules/" target="_blank" rel="noopener">Group-IB</a></td></tr>
-              <tr><td class="per">11 mars 2026</td><td>L'ANSSI publie son panorama 2025 : 128 attaques par rançongiciel recensées, en légère baisse, et un vol de données devenu systématique.</td><td><a href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">ANSSI</a></td></tr>
+              <tr><td class="per">2026</td><td>SentinelOne décrit l'arrêt des EDR comme un service partagé entre groupes de ransomware. L'outil de The Gentlemen exploite au moins huit variantes de pilotes vulnérables.</td><td><a href="https://www.sentinelone.com/ko/blog/bring-your-own-vulnerable-device-how-edr-killing-became-an-industry/" target="_blank" rel="noopener">SentinelOne</a></td></tr>
+              <tr><td class="per">Juin 2026</td><td>Riot annonce Vanguard « à la demande » : le pilote ne se charge plus au démarrage sur les PC Windows 11 25H2 compatibles (environ 35&nbsp;% des joueurs), grâce à un rapport d'attestation des pilotes conservé dans le TPM.</td><td><a href="https://www.tomshardware.com/video-games/pc-gaming/riot-vanguard-adds-an-on-demand-mode-that-stops-anti-cheat-loading-at-boot-on-secured-windows-11-pcs" target="_blank" rel="noopener">Tom's Hardware</a></td></tr>
+              <tr><td class="per">19 mars 2026</td><td>ESET publie son analyse des outils qui arrêtent les EDR : le BYOVD reste la technique dominante, avec des variantes sans pilote.</td><td><a href="https://www.eset.com/us/about/newsroom/research/eset-research-deep-dive-edr-killers-ransomware/" target="_blank" rel="noopener">ESET</a></td></tr>
+              <tr><td class="per">2 mars 2026</td><td>eSecurityPlanet résume le fonctionnement du BYOVD et rappelle que la liste de blocage de Microsoft est réactive.</td><td><a href="https://www.esecurityplanet.com/fr/threats/byovd-turns-trusted-drivers-against-windows-security/" target="_blank" rel="noopener">eSecurityPlanet</a></td></tr>
+              <tr><td class="per">Févr. 2026</td><td>Huntress observe un outil qui embarque un pilote légitime à certificat révoqué pour arrêter 59 processus de sécurité, après un accès VPN compromis. L'attaque est interrompue avant le rançongiciel.</td><td><a href="https://www.huntress.com/blog/encase-byovd-edr-killer" target="_blank" rel="noopener">Huntress</a></td></tr>
+              <tr><td class="per">13 déc. 2022</td><td>Sophos, avec Mandiant et SentinelOne, révèle des pilotes malveillants certifiés via des comptes du programme développeur de Microsoft, liés au rançongiciel Cuba.</td><td><a href="https://techcrunch.com/2022/12/13/cuba-ransomware-microsoft-drivers" target="_blank" rel="noopener">TechCrunch</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -162,20 +159,18 @@
       <div class="container narrow">
         <h2>Sources</h2>
         <ol class="sources">
-          <li><a href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">ANSSI, Panorama de la cybermenace 2025 (11 mars 2026)</a></li>
-          <li><a href="https://www.banquedesterritoires.fr/panorama-cyber-derriere-les-attaques-lombre-de-la-russie-et-de-la-chine" target="_blank" rel="noopener">Banque des Territoires, synthèse du panorama de l'ANSSI</a></li>
-          <li><a href="https://www.lemondeinformatique.fr/actualites/lire-un-niveau-de-menaces-toujours-tres-eleve-en-2025-selon-l-anssi-99602.html" target="_blank" rel="noopener">Le Monde Informatique, niveau de menace en 2025 selon l'ANSSI</a></li>
-          <li><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" target="_blank" rel="noopener">Check Point Research, State of Ransomware T1 2026</a></li>
-          <li><a href="https://research.checkpoint.com/2026/the-state-of-ransomware-q2-2026/" target="_blank" rel="noopener">Check Point Research, State of Ransomware T2 2026</a></li>
-          <li><a href="https://helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report" target="_blank" rel="noopener">Help Net Security, rapport Check Point du 3e trimestre 2026 (24 novembre 2026)</a></li>
-          <li><a href="https://nordlayer.com/blog/ransomware-groups-research-2026/" target="_blank" rel="noopener">NordLayer, recherche 2026 sur les groupes de ransomware</a></li>
-          <li><a href="https://www.group-ib.com/blog/ransomware-2026-rules/" target="_blank" rel="noopener">Group-IB, le ransomware en 2026</a></li>
-          <li><a href="https://www.infosecurity-magazine.com/news/the-gentlemen-most-prolific/" target="_blank" rel="noopener">Infosecurity Magazine, The Gentlemen devant Qilin (ReliaQuest)</a></li>
-          <li><a href="https://www.infosecurity-magazine.com/news/qilin-dominates-ransomware-market/" target="_blank" rel="noopener">Infosecurity Magazine, Qilin et le marché du ransomware (Sophos)</a></li>
-          <li><a href="https://cyber.gouv.fr/sites/default/files/document/rancongiciel_infographie_anssi.pdf" target="_blank" rel="noopener">ANSSI, infographie « Qu'est-ce qu'un rançongiciel »</a></li>
-          <li><a href="https://cyber.gouv.fr/sites/default/files/2020/09/anssi-guide-attaques_par_rancongiciels_tous_concernes-v1.0.pdf" target="_blank" rel="noopener">ANSSI, guide « Attaques par rançongiciels, tous concernés »</a></li>
-          <li><a href="https://www.cybermalveillance.gouv.fr/medias/2025/06/210630_Memo_Rancongiciels_SCREEN.pdf" target="_blank" rel="noopener">Cybermalveillance.gouv.fr, mémo sur les rançongiciels</a></li>
-          <li><a href="https://www.nomoreransom.org/fr/index.html" target="_blank" rel="noopener">No More Ransom, outils de déchiffrement gratuits</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules" target="_blank" rel="noopener">Microsoft Learn, Microsoft recommended driver block rules</a></li>
+          <li><a href="https://support.microsoft.com/kb/5020779" target="_blank" rel="noopener">Microsoft Support, KB5020779 : la liste de blocage des pilotes vulnérables</a></li>
+          <li><a href="https://www.sophos.com/en-us/blog/signed-driver-malware-moves-up-the-software-trust-chain" target="_blank" rel="noopener">Sophos, Signed driver malware moves up the software trust chain (décembre 2022)</a></li>
+          <li><a href="https://techcrunch.com/2022/12/13/cuba-ransomware-microsoft-drivers" target="_blank" rel="noopener">TechCrunch, Ransomware gang caught using Microsoft-approved drivers (13 décembre 2022)</a></li>
+          <li><a href="https://www.trendmicro.com/en_th/research/23/e/blackcat-ransomware-deploys-new-signed-kernel-driver.html" target="_blank" rel="noopener">Trend Micro, BlackCat ransomware deploys new signed kernel driver</a></li>
+          <li><a href="https://www.eset.com/us/about/newsroom/research/eset-research-deep-dive-edr-killers-ransomware/" target="_blank" rel="noopener">ESET Research, A deep dive into EDR killers (19 mars 2026)</a></li>
+          <li><a href="https://www.huntress.com/blog/encase-byovd-edr-killer" target="_blank" rel="noopener">Huntress, EnCase driver abused as an EDR killer (BYOVD)</a></li>
+          <li><a href="https://www.sentinelone.com/fr/blog/bring-your-own-vulnerable-driver-how-edr-killing-became-an-industry/" target="_blank" rel="noopener">SentinelOne, Bring Your Own Vulnerable Driver : how EDR killing became an industry</a></li>
+          <li><a href="https://www.sentinelone.com/ko/blog/bring-your-own-vulnerable-device-how-edr-killing-became-an-industry/" target="_blank" rel="noopener">SentinelOne, Bring Your Own Vulnerable Device : how EDR killing became an industry</a></li>
+          <li><a href="https://www.esecurityplanet.com/fr/threats/byovd-turns-trusted-drivers-against-windows-security/" target="_blank" rel="noopener">eSecurityPlanet, BYOVD turns trusted drivers against Windows security (2 mars 2026)</a></li>
+          <li><a href="https://www.leagueoflegends.com/en-us/news/dev/dev-null-anti-cheat-kernel-driver/" target="_blank" rel="noopener">Riot Games, /dev/null : Anti-Cheat Kernel Driver</a></li>
+          <li><a href="https://www.tomshardware.com/video-games/pc-gaming/riot-vanguard-adds-an-on-demand-mode-that-stops-anti-cheat-loading-at-boot-on-secured-windows-11-pcs" target="_blank" rel="noopener">Tom's Hardware, Riot Vanguard adds an On-Demand mode (juin 2026)</a></li>
         </ol>
       </div>
     </section>
