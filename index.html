@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio d'Alexandre YASIN, étudiant en BTS SIO option SISR : réalisations E5, tableau de synthèse, veille technologique et CV.">
+  <meta name="description" content="Portfolio d'Alexandre YASIN, étudiant en BTS SIO option SISR : réalisations E5, veille sur le ransomware, tableau de synthèse et CV.">
   <title>Portfolio - Alexandre YASIN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,34 +37,48 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="hero-kicker">Bienvenue sur mon portfolio</p>
+          <p class="hero-kicker">Étudiant en BTS SIO, option SISR</p>
           <h1>Alexandre YASIN</h1>
-          <p class="hero-sub">Étudiant en 2e année de BTS SIO, option SISR (session 2027)</p>
+          <p class="hero-sub">Réseaux, systèmes et cybersécurité. Je prépare une licence 3 d'informatique en alternance.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#about">Me découvrir</a>
-            <a class="btn" href="parcours.html">Mon parcours</a>
-            <a class="btn" href="cv.html">Consulter mon CV</a>
+            <a class="btn btn-primary" href="e5.html">Voir mes réalisations</a>
+            <a class="btn" href="cv.html">Mon CV</a>
+            <a class="btn" href="#contact">Me contacter</a>
           </div>
         </div>
+        <dl class="glance">
+          <div><dt>Formation</dt><dd>BTS SIO option SISR, lycée Charles de Foucauld (Paris 18e)</dd></div>
+          <div><dt>Session</dt><dd>2027, deuxième année</dd></div>
+          <div><dt>Recherche</dt><dd>Alternance en licence 3 d'informatique, dès la rentrée prochaine</dd></div>
+          <div><dt>Langues</dt><dd>Français, anglais (C1), chinois (B1), espagnol (A2)</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="container narrow">
-        <h2>À propos de moi</h2>
-
-        <h3>Mon profil</h3>
-        <p>Je m'appelle Alexandre YASIN et je suis en deuxième année de BTS SIO option SISR au lycée Charles de Foucauld, après un baccalauréat général avec spécialités mathématiques et LLCE. J'ai choisi ce domaine notamment pour ses débouchés : l'informatique recrute dans presque tous les secteurs, avec des métiers variés et de vraies possibilités d'évolution, vers l'administration systèmes et réseaux comme vers la cybersécurité. J'aime aussi l'idée de faire fonctionner concrètement des infrastructures dont tout le monde dépend, même si on ne les voit pas.</p>
-
-        <h3>Mes activités</h3>
-        <p>Je configure et je dépanne des réseaux (DHCP, VLAN, routage, Spanning Tree) et j'ai mis en place Active Directory et GLPI lors de mes missions M2L et de mon stage de technicien systèmes et réseaux. Je continue de me former pour préparer à la poursuite d'études et à la vie professionnelle, en approfondissant mes compétences en systèmes, réseaux et cybersécurité. Vous trouverez ici mes réalisations, ma veille technologique et mon parcours.</p>
+    <section class="section">
+      <div class="container">
+        <h2>Mes réalisations</h2>
+        <p class="lead">Quatre travaux que je présente pour l'épreuve E5, du stage aux TP en maquette.</p>
+        <ul class="works">
+          <li><a href="e5.html#stage"><strong>Stage de technicien systèmes et réseaux</strong><span>Un domaine Active Directory sous Windows Server 2022 et une application web sécurisée sous Debian.</span></a></li>
+          <li><a href="e5.html#stp"><strong>TP Spanning Tree</strong><span>Élection du pont racine et reconvergence après pannes, sur une maquette de six commutateurs.</span></a></li>
+          <li><a href="e5.html#vlan"><strong>TP DHCP, routeur et VLAN</strong><span>Du DHCP local au routage inter-VLAN, avec relais DHCP et filtrage par ACL.</span></a></li>
+          <li><a href="e5.html#devis"><strong>Choix de composants et devis d'un PC</strong><span>Huit composants justifiés un par un, pour un devis de 1&nbsp;069,55&nbsp;€ TTC.</span></a></li>
+        </ul>
+        <p class="after-list"><a class="link" href="tableau.html">Consulter le tableau de synthèse</a></p>
       </div>
     </section>
 
     <section class="section section-alt">
-      <div class="container narrow">
-        <h2>Compétences</h2>
-        <ul class="chips">
+      <div class="container split">
+        <div>
+          <h2>Ma veille : le ransomware</h2>
+          <p>Comment se déroule une attaque par rançongiciel, pourquoi elle reste une menace sérieuse en 2026 et comment un technicien peut s'en protéger. Je m'appuie sur les publications de l'ANSSI et sur des rapports du secteur.</p>
+          <p><a class="btn btn-primary" href="veille.html">Lire ma veille</a></p>
+        </div>
+        <div>
+          <h2>Compétences</h2>
+          <ul class="chips">
           <li>Windows</li>
           <li>Linux</li>
           <li>Active Directory</li>
@@ -81,41 +95,32 @@
           <li>Batchfile</li>
           <li>HTML/CSS</li>
           <li>SQL</li>
-        </ul>
-        <p><a class="link" href="competences.html">Détail de mes compétences</a></p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Mes rubriques</h2>
-        <div class="cards">
-          <a class="card" href="e5.html">
-            <h3>Épreuve E5</h3>
-            <p>Mes réalisations professionnelles et le tableau de synthèse des compétences.</p>
-            <span class="card-link">Consulter</span>
-          </a>
-          <a class="card" href="veille.html">
-            <h3>Veille Tech</h3>
-            <p>L'automatisation de l'administration système avec Ansible.</p>
-            <span class="card-link">Consulter</span>
-          </a>
-          <a class="card" href="parcours.html">
-            <h3>Parcours</h3>
-            <p>Mon parcours scolaire et professionnel.</p>
-            <span class="card-link">Consulter</span>
-          </a>
+          </ul>
+          <p><a class="link" href="competences.html">Voir le détail</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section contact">
+    <section class="section">
+      <div class="container split">
+        <h2>À propos</h2>
+        <div>
+          <p>Après un bac général (mathématiques et LLCE) au lycée Saint Joseph LaSalle de Pantin, j'ai choisi le BTS SIO option SISR pour travailler sur ce qui fait tourner une organisation sans qu'on le remarque : les réseaux, les serveurs, les annuaires.</p>
+          <p>J'aime comprendre pourquoi une configuration fonctionne, et la tester en maquette avant de la déployer. Au fil de la formation, j'ai monté un domaine Active Directory, déployé une application web sous Debian, configuré des VLAN et du DHCP sous Packet Tracer, et installé Proxmox avec ses sauvegardes.</p>
+          <p>La suite : une licence 3 d'informatique en alternance, pour aller vers les réseaux et la cybersécurité.</p>
+          <p><a class="link" href="parcours.html">Lire mon parcours</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
       <div class="container narrow">
         <h2>Me contacter</h2>
-        <p>Je recherche une licence 3 en informatique en alternance pour la rentrée prochaine. Écrivez-moi, je réponds volontiers.</p>
+        <p>Je cherche une alternance en licence 3 d'informatique pour la rentrée prochaine. Un message, un appel, ou mon CV si vous voulez en savoir plus.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandreyasin06@gmail.com&amp;su=Contact%20depuis%20votre%20portfolio" target="_blank" rel="noopener">Envoyer un e-mail</a>
-          <a class="btn" href="cv.html">Mon CV</a>
+          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alexandreyasin06@gmail.com&amp;su=Contact%20depuis%20votre%20portfolio" target="_blank" rel="noopener">Écrire un e-mail</a>
+          <a class="btn" href="tel:+33761663412">Appeler</a>
+          <a class="btn" href="cv.html">Télécharger mon CV</a>
         </div>
       </div>
     </section>
